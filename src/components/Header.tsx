@@ -11,7 +11,7 @@ const links = [
 export function Brand() {
   return (
     <a className="brand" href="#top" aria-label="MapexIT, back to top">
-      <img src="/favicon.svg" alt="" width="34" height="34" />
+      <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="34" height="34" />
       MapexIT
     </a>
   );

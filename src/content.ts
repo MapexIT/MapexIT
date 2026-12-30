@@ -9,10 +9,10 @@ export const site = {
 export type ProductId = "kernova" | "pageharbor" | "ade" | "clipforge";
 
 export const products: Record<ProductId, { name: string; kind: "saas" | "open"; short: string; logo: string }> = {
-  kernova: { name: "Kernova", kind: "saas", short: "IT courses", logo: "/logos/kernova.svg" },
-  pageharbor: { name: "PageHarbor", kind: "saas", short: "Managed websites", logo: "/logos/pageharbor.svg" },
-  ade: { name: "ADE", kind: "open", short: "Coding agent cockpit", logo: "/logos/ade.svg" },
-  clipforge: { name: "ClipForge Studio", kind: "open", short: "Content production", logo: "/logos/clipforge.svg" },
+  kernova: { name: "Kernova", kind: "saas", short: "IT courses", logo: `${import.meta.env.BASE_URL}logos/kernova.svg` },
+  pageharbor: { name: "PageHarbor", kind: "saas", short: "Managed websites", logo: `${import.meta.env.BASE_URL}logos/pageharbor.svg` },
+  ade: { name: "ADE", kind: "open", short: "Coding agent cockpit", logo: `${import.meta.env.BASE_URL}logos/ade.svg` },
+  clipforge: { name: "ClipForge Studio", kind: "open", short: "Content production", logo: `${import.meta.env.BASE_URL}logos/clipforge.svg` },
 };
 
 export const openSource = [
