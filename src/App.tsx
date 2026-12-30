@@ -1,9 +1,10 @@
+import { Consulting } from "./components/Consulting";
 import { Brand, Header } from "./components/Header";
 import { OpenSource } from "./components/OpenSource";
 import { Kernova, PageHarbor } from "./components/Saas";
 import { Terrain, type Peak } from "./components/Terrain";
 import { TopoMap } from "./components/TopoMap";
-import { faqs, products, site } from "./content";
+import { faqs, offers, products, site } from "./content";
 
 const comparison = [
   ["Products", "PageHarbor, with Kernova to follow", "ADE and ClipForge Studio"],
@@ -14,9 +15,10 @@ const comparison = [
 ] as const;
 
 const principles = [
-  ["You have the final say", "PageHarbor shows you a private preview, ADE asks before an agent acts, and ClipForge Studio waits for your review. Publishing is your decision."],
-  ["Your work stays yours", "Export your PageHarbor site. Keep ADE and ClipForge Studio history on your own machine. Share a Kernova certificate with anyone."],
-  ["We say what is ready", "If something is not published yet or has not been proven in live use, we tell you on this page."],
+  ["We know what it is like to own the result", "We design, build and run products of our own. So we think about the day after launch too: who will maintain it, what it will cost to run and what happens when something breaks."],
+  ["You talk to the people doing the work", "Your questions go to the people who write the code. Nothing gets lost on the way, and you get answers in plain language."],
+  ["You are never left guessing", "You see progress in working software. If something is late, harder than expected or not worth building, you hear it from us early, while you can still choose."],
+  ["You stay in charge", "Our products ask before they act, and so do we. The decisions are yours, and we leave you with code and documentation you can carry on with, with us or without us."],
 ] as const;
 
 const closingPeaks: Peak[] = [
@@ -34,17 +36,17 @@ export function App() {
           <div className="wrap hero-inner">
             <div className="hero-copy">
               <h1>
-                {["Software", "for building,", "publishing", "and learning"].map((line, i) => (
+                {["Let’s build", "software that", "people enjoy", "using"].map((line, i) => (
                   <span className="line" key={line}><span style={{ animationDelay: `${i * 90}ms` }}>{line} </span></span>
                 ))}
               </h1>
               <p>
-                Take an IT course, get a website, direct your coding agents or run a content studio. MapexIT makes a product
-                for each.
+                Bring us a problem, a plan or half an idea. We will help you work out what to build, then build it with you.
+                We make products of our own too, so we know what it takes.
               </p>
               <div className="actions">
-                <a className="button" href="#services">See our services</a>
-                <a className="button quiet" href={site.github} target="_blank" rel="noreferrer">MapexIT on GitHub</a>
+                <a className="button" href="#contact">Start a project</a>
+                <a className="button quiet" href="#services">See what we do</a>
               </div>
             </div>
             <TopoMap />
@@ -52,6 +54,14 @@ export function App() {
         </section>
 
         <div id="services">
+          <section className="section wrap" id="consulting">
+            <div className="section-head">
+              <h2>Your project, built with you</h2>
+              <p>Hire us to think it through, to build it, or both. You don’t need a specification to get in touch, only something you would like to be better.</p>
+            </div>
+            <Consulting />
+          </section>
+
           <section className="section wrap" id="saas">
             <div className="section-head">
               <h2>SaaS, run by us</h2>
@@ -74,7 +84,7 @@ export function App() {
 
         <section className="section wrap" id="compare">
           <div className="section-head">
-            <h2>Which one suits you?</h2>
+            <h2>Which product suits you?</h2>
           </div>
           <table className="compare">
             <thead>
@@ -94,11 +104,16 @@ export function App() {
 
         <section className="section wrap about" id="about">
           <div className="section-head">
-            <h2>About MapexIT</h2>
+            <h2>Why you’ll like working with us</h2>
             <p>
-              We are a software company that builds its own products. They serve different people, and the same three rules
-              apply to all of them.
+              MapexIT is a software company with a simple belief: good software should leave you feeling capable. It takes on
+              the tedious part, and you keep the decisions.
             </p>
+            <p>
+              We work the same way with people. We ask a lot of questions, say what we think and care about the small details
+              your users will notice. Your project gets the same care as the products that carry our own name.
+            </p>
+            <a className="button" href="#contact">Work with us</a>
           </div>
           <ul className="principles">
             {principles.map(([title, text]) => (
@@ -119,21 +134,28 @@ export function App() {
         <section className="section wrap" id="contact">
           <div className="contact">
             <Terrain peaks={closingPeaks} />
-            <h2>Talk to MapexIT</h2>
-            <p>Ask about Kernova or PageHarbor, report a problem or offer a contribution.</p>
+            <h2>What would you like to make better?</h2>
+            <p>
+              Tell us in a few sentences. It doesn’t have to be polished, and you don’t need to know the technical words. You
+              can also ask us about any of our products.
+            </p>
             <div className="actions">
               {site.email && <a className="button" href={`mailto:${site.email}`}>Email {site.email}</a>}
-              <a className={site.email ? "button quiet" : "button"} href={site.github} target="_blank" rel="noreferrer">
-                Find us on GitHub
-              </a>
+              {!site.email && <a className="button" href={site.enquiry} target="_blank" rel="noreferrer">Write to us on GitHub</a>}
+              <a className="button quiet" href={site.github} target="_blank" rel="noreferrer">See our GitHub</a>
             </div>
+            {!site.email && <p className="contact-note">You need a GitHub account, and anyone can read what you post there, so please leave out confidential details.</p>}
           </div>
         </section>
       </main>
 
       <footer className="footer">
         <div className="wrap footer-row">
-          <div><Brand /><p>Software for building, publishing and learning.</p></div>
+          <div><Brand /><p>Consulting, software development and products of our own.</p></div>
+          <nav aria-label="Work with us">
+            <h2>Work with us</h2>
+            {offers.map((o) => <a key={o.id} href={`#${o.id}`}>{o.name}</a>)}
+          </nav>
           {(["saas", "open"] as const).map((kind) => (
             <nav key={kind} aria-label={kind === "saas" ? "SaaS products" : "Open source products"}>
               <h2>{kind === "saas" ? "SaaS" : "Open source"}</h2>

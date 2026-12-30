@@ -4,7 +4,61 @@ export const site = {
   github: "https://github.com/MapexIT",
   /** Set a public address to show an email button in the contact section. */
   email: "",
+  /** Opens a public GitHub issue. Used as the contact route while there is no email address. */
+  enquiry: "https://github.com/MapexIT/MapexIT/issues/new?title=Project%20enquiry",
 };
+
+export const offers = [
+  {
+    id: "advice",
+    name: "Consulting",
+    tagline: "Know what to build before you pay for it.",
+    body: "A good decision early on can save months of work later. We listen to what you need, look at what you already have and explain your options in words the whole team can follow.",
+    points: [
+      "Shape an idea into a plan you can act on",
+      "Get a second opinion on architecture, code or a supplier’s proposal",
+      "Find where AI would really help, and where it would only add cost",
+    ],
+  },
+  {
+    id: "development",
+    name: "Software development",
+    tagline: "From first sketch to software in daily use.",
+    body: "We design and build web apps, desktop apps, integrations and AI features. You see working software early and often, so you can steer while changes are still easy to make.",
+    points: [
+      "Launch a new product, starting with the part that matters most",
+      "Replace the spreadsheet or manual routine everyone complains about",
+      "Improve and extend software you already depend on",
+    ],
+  },
+] as const;
+
+export const startingPoints = [
+  {
+    label: "I have an idea",
+    title: "Let’s find out what it needs to be",
+    first: "Talking through who it is for and what it has to do well. Then we sketch the smallest version worth putting in front of real people.",
+    result: "A clear first version, a plan for building it and an honest view of what could go wrong.",
+  },
+  {
+    label: "We lose hours to manual work",
+    title: "Let’s give your team those hours back",
+    first: "Following the work as it happens today, step by step, with the people who do it.",
+    result: "A tool that fits the way you work, starting with the step that costs you the most time.",
+  },
+  {
+    label: "Our software is holding us back",
+    title: "Let’s fix what hurts first",
+    first: "Reading the code, listening to the people who use it and finding out what really slows you down.",
+    result: "A ranked list of what to repair, replace or leave alone, and the hands to do it.",
+  },
+  {
+    label: "We want to use AI sensibly",
+    title: "Let’s put AI where it earns its place",
+    first: "Picking one task where AI could make a difference you can measure, and trying it on a small scale.",
+    result: "Evidence of whether it works for you, and a feature that keeps your people in charge.",
+  },
+] as const;
 
 export type ProductId = "kernova" | "pageharbor" | "ade" | "clipforge";
 
@@ -68,6 +122,9 @@ export const openSource = [
 ];
 
 export const faqs = [
+  ["Can you build something just for us?", "Yes. We take on consulting and software development for other companies, from a second opinion to a complete product. Tell us what you are trying to achieve and we will tell you honestly whether we are the right people to help."],
+  ["What does a project cost?", "It depends on what you need, so we talk first. We then agree the scope and the price with you before any work begins."],
+  ["Do I need a finished specification?", "No. A problem you want solved is enough to start with. Working out the details together is part of the job."],
   ["Which products are free?", "ADE and ClipForge Studio are open source under the MIT licence, so you can use, change and share them at no cost. The coding agents and media providers you connect to them may charge you separately."],
   ["Can I take a Kernova course today?", "Not yet. Kernova has not been published. When it opens, you will buy courses one at a time and keep lifetime access. Get in touch if you would like to hear about the launch."],
   ["Can I use PageHarbor today?", "Yes. PageHarbor is published. Get in touch and we will help you choose between the Builder plan on its own and Builder with managed hosting."],

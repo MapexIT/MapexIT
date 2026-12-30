@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
 const links = [
+  ["consulting", "Work with us"],
   ["saas", "SaaS"],
   ["open-source", "Open source"],
   ["about", "About"],
