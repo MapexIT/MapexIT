@@ -58,7 +58,9 @@ p { text-wrap: pretty; }
 /* Header */
 .header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
 .header-row { display: flex; align-items: center; justify-content: space-between; min-height: var(--header); }
-.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 1.2rem; font-weight: 720; font-stretch: 112%; text-decoration: none; letter-spacing: -0.01em; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 1.2rem; font-weight: 720; font-stretch: 112%; text-decoration: none; letter-spacing: -0.01em; color: light-dark(#002159, #ffffff); }
+.brand svg { fill: currentColor; flex: none; }
+.brand .brand-teal { color: light-dark(#00bbc1, #00cdd0); fill: currentColor; }
 .header nav { display: flex; align-items: center; margin-left: auto; }
 .nav-links { position: relative; display: flex; gap: 4px; }
 .nav-mark { position: absolute; left: 0; bottom: 2px; height: 3px; border-radius: 3px; background: var(--saas); opacity: 0; transition: transform 0.5s var(--spring), width 0.5s var(--ease), opacity 0.3s; }

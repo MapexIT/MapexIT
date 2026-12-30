@@ -11,8 +11,11 @@ const links = [
 export function Brand() {
   return (
     <a className="brand" href="#top" aria-label="MapexIT, back to top">
-      <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="34" height="34" />
-      MapexIT
+      <svg viewBox="310 121 300 456" width="26" height="40" fillRule="evenodd" aria-hidden="true">
+        <path d="M316 262A144.3 144.3 0 0 1 604 262L460 404ZM361 248 460 348 559 248A101.3 101.3 0 0 0 361 248ZM449.5 411 460 420 470.5 411V511.5A30.5 30.5 0 1 1 449.5 511.5ZM460 528A12 12 0 1 0 460 552A12 12 0 1 0 460 528Z" />
+        <path className="brand-teal" d="M460 207A42 42 0 1 0 460 291A42 42 0 1 0 460 207ZM316 276 396 354V434C350 396 317 335 316 276ZM406 379 427 399V452L405 478A30.5 30.5 0 1 1 387.5 467.2L406 445ZM381 485.5A12 12 0 1 0 381 509.5A12 12 0 1 0 381 485.5ZM604 276 524 354V434C570 396 603 335 604 276ZM514 379 493 399V452L515 478A30.5 30.5 0 1 0 532.5 467.2L514 445ZM539 485.5A12 12 0 1 0 539 509.5A12 12 0 1 0 539 485.5Z" />
+      </svg>
+      <span>Mapex<span className="brand-teal">IT</span></span>
     </a>
   );
 }
